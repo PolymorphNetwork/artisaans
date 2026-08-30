@@ -1,0 +1,57 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: 'Geist', 'Geist Fallback';
+  --font-mono: 'Geist Mono', 'Geist Mono Fallback';
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+}
+
+:root {
+  color-scheme: light;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.2 0.006 70);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.2 0.006 70);
+  --primary: oklch(0.21 0.006 70);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.965 0.002 70);
+  --secondary-foreground: oklch(0.28 0.006 70);
+  --muted: oklch(0.965 0.002 70);
+  --muted-foreground: oklch(0.52 0.006 70);
+  --accent: oklch(0.68 0.13 65);
+  --accent-foreground: oklch(0.2 0.02 70);
+  --border: oklch(0.91 0.003 70);
+  --ring: oklch(0.68 0.13 65);
+  --radius: 0.8rem;
+}
+
+* { @apply border-border outline-ring/50; }
+html { scroll-behavior: smooth; }
+body { @apply bg-background text-foreground font-sans; }
+
+.brand-mark { @apply flex size-7 items-center justify-center rounded-[9px] bg-accent font-mono text-sm font-bold text-accent-foreground; }
+.eyebrow { @apply font-mono text-[10px] uppercase tracking-[.2em] text-muted-foreground; }
+.map-grid { background-image: linear-gradient(to right, color-mix(in oklab, var(--border) 70%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in oklab, var(--border) 70%, transparent) 1px, transparent 1px); background-size: 32px 32px; opacity: .55; }
+.balkan-orbit { transform: rotate(-25deg) skewX(-12deg); animation: drift 12s ease-in-out infinite; }
+.balkan-orbit-delay { transform: rotate(35deg) skewX(14deg); animation-delay: -5s; }
+@keyframes drift { 0%, 100% { transform: rotate(-25deg) skewX(-12deg) scale(1); } 50% { transform: rotate(-17deg) skewX(-12deg) scale(1.04); } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .balkan-orbit { animation: none; } }
+
+@layer base { a, button { -webkit-tap-highlight-color: transparent; } }
